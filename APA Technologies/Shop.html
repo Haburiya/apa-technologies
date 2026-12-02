@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — APA Technologies</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="topbar">
+  <div class="wrap bar">
+    <a href="APA.HTML" class="brand">APA Technologies</a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="Shop.html" class="current">Shop</a>
+    </nav>
+    <button type="button" class="cart-pill" id="cart-btn" aria-label="Open cart">
+      Cart <span id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= SHOP BY CATEGORY ================= -->
+  <h1 class="page-title">Shop By Category</h1>
+
+  <section class="cat-grid">
+
+    <article class="card cat-card">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <!-- CATEGORY IMAGE: change the file name in src -->
+        <img src="Images/printer3.jpg" alt="Copiers and Printers" onerror="this.style.display='none'">
+      </div>
+      <h3>Copiers and Printers</h3>
+      <a href="#copiers" class="btn">Shop now</a>
+    </article>
+
+    <article class="card cat-card">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <!-- CATEGORY IMAGE: change the file name in src -->
+        <img src="Images/consumablepart 3.jpg" alt="Toner and Consumables" onerror="this.style.display='none'">
+      </div>
+      <h3>Toner and Consumables</h3>
+      <a href="#toner" class="btn">Shop now</a>
+    </article>
+
+    <article class="card cat-card">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <!-- CATEGORY IMAGE: change the file name in src -->
+        <img src="Images/consumable part 2.jpg" alt="Parts" onerror="this.style.display='none'">
+      </div>
+      <h3>Parts</h3>
+      <a href="#parts" class="btn">Shop now</a>
+    </article>
+
+  </section>
+
+  <!-- ================= SEARCH AND SORT ================= -->
+  <h2 class="section-title">All Products</h2>
+
+  <div class="tools">
+    <input type="search" id="search" placeholder="Search products..." aria-label="Search products">
+    <select id="sort" aria-label="Sort products">
+      <option value="featured">Featured</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="name">Name A-Z</option>
+    </select>
+  </div>
+
+  <p class="no-results" id="no-results" hidden>No products match your search.</p>
+
+  <!--
+    HOW TO EDIT A PRODUCT
+    - data-name  = product name shown in the cart
+    - data-price = price as a plain number (no $ or commas)
+    - src        = your image file in the Images folder
+    Every product needs its own unique data-id.
+  -->
+
+  <!-- ================= COPIERS AND PRINTERS ================= -->
+  <h3 class="group-title" id="copiers">Copiers and Printers</h3>
+  <section class="grid">
+
+    <article class="card" data-id="xerox-production-copier" data-name="Xerox Production Copier" data-price="8500" data-category="Copiers and Printers">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/printer2.jpeg" alt="Xerox Production Copier" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Copiers and Printers</p>
+      <h3>Xerox Production Copier</h3>
+      <p class="desc">Heavy-duty production machine for busy print rooms.</p>
+      <div class="row"><span class="price">$8,500.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+    <article class="card" data-id="office-multifunction-printer" data-name="Office Multifunction Printer" data-price="1200" data-category="Copiers and Printers">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/printer.jpeg" alt="Office Multifunction Printer" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Copiers and Printers</p>
+      <h3>Office Multifunction Printer</h3>
+      <p class="desc">Print, copy and scan in one compact unit.</p>
+      <div class="row"><span class="price">$1,200.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+    <article class="card" data-id="a3-colour-copier" data-name="A3 Colour Copier" data-price="3400" data-category="Copiers and Printers">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/xerox printer3.jpeg" alt="A3 Colour Copier" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Copiers and Printers</p>
+      <h3>A3 Colour Copier</h3>
+      <p class="desc">Sharp colour output up to A3 for offices and shops.</p>
+      <div class="row"><span class="price">$3,400.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+  </section>
+
+  <!-- ================= TONER AND CONSUMABLES ================= -->
+  <h3 class="group-title" id="toner">Toner and Consumables</h3>
+  <section class="grid">
+
+    <article class="card" data-id="black-toner-cartridge" data-name="Black Toner Cartridge" data-price="95" data-category="Toner and Consumables">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/consumable part.jpg" alt="Black Toner Cartridge" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Toner and Consumables</p>
+      <h3>Black Toner Cartridge</h3>
+      <p class="desc">High-yield toner for crisp, dark text.</p>
+      <div class="row"><span class="price">$95.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+    <article class="card" data-id="colour-toner-set" data-name="Colour Toner Set (CMYK)" data-price="320" data-category="Toner and Consumables">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/consumable part 2.jpg" alt="Colour Toner Set" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Toner and Consumables</p>
+      <h3>Colour Toner Set (CMYK)</h3>
+      <p class="desc">Full set of cyan, magenta, yellow and black.</p>
+      <div class="row"><span class="price">$320.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+    <article class="card" data-id="copier-paper-box" data-name="Copier Paper 80gsm (Box)" data-price="38" data-category="Toner and Consumables">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/consumablepart 3.jpg" alt="Copier Paper" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Toner and Consumables</p>
+      <h3>Copier Paper 80gsm (Box)</h3>
+      <p class="desc">Five reams of smooth, jam-free A4 paper.</p>
+      <div class="row"><span class="price">$38.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+  </section>
+
+  <!-- ================= PARTS ================= -->
+  <h3 class="group-title" id="parts">Parts</h3>
+  <section class="grid">
+
+    <article class="card" data-id="drum-unit" data-name="Drum Unit" data-price="140" data-category="Parts">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/drum unit.jpg" alt="Drum Unit" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Parts</p>
+      <h3>Drum Unit</h3>
+      <p class="desc">Replacement drum for Xerox machines.</p>
+      <div class="row"><span class="price">$140.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+    <article class="card" data-id="fuser-assembly" data-name="Fuser Assembly" data-price="260" data-category="Parts">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/fuser assembler.jpg" alt="Fuser Assembly" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Parts</p>
+      <h3>Fuser Assembly</h3>
+      <p class="desc">Fuser unit that bonds toner to paper.</p>
+      <div class="row"><span class="price">$260.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+    <article class="card" data-id="pickup-roller-kit" data-name="Pickup Roller Kit" data-price="45" data-category="Parts">
+      <div class="img-slot">
+        <span class="slot-note">Add image</span>
+        <img src="Images/pickup roller.jpg" alt="Pickup Roller Kit" onerror="this.style.display='none'">
+      </div>
+      <p class="cat">Parts</p>
+      <h3>Pickup Roller Kit</h3>
+      <p class="desc">Fixes paper feed and misfeed problems.</p>
+      <div class="row"><span class="price">$45.00</span><button type="button" class="btn add-btn">Add to cart</button></div>
+    </article>
+
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <p><span id="year">2026</span> APA Technologies. All rights reserved.</p>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your cart</h2>
+    <button type="button" class="drawer-close" id="close-cart" aria-label="Close cart"></button>
+  </div>
+
+  <ul class="drawer-items" id="cart-items"></ul>
+
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+    <button type="button" class="btn btn-block" id="order-btn">Send order on WhatsApp</button>
+    <a class="btn btn-outline btn-block" id="call-btn" href="tel:0542558391">Call to order</a>
+    <button type="button" class="link-btn" id="clear-btn">Clear cart</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ================= SCRIPT ================= -->
+<script src="shop.js"></script>
+
+<!-- Shows a red warning if shop.css or shop.js could not be found -->
+<script>
+window.addEventListener("load", function () {
+  var problems = [];
+  if (!window.APA_SHOP_READY) {
+    problems.push("shop.js was not found or has an error. Save it in the same folder as Shop.html and name it exactly shop.js. Press F12 and open Console to see any error.");
+  }
+  if (!getComputedStyle(document.documentElement).getPropertyValue("--navy").trim()) {
+    problems.push("shop.css was not found. Save it in the same folder as Shop.html and name it exactly shop.css.");
+  }
+  if (problems.length) {
+    var box = document.createElement("div");
+    box.setAttribute("style", "background:#b42318;color:#fff;padding:12px 16px;font:16px/1.4 Georgia,serif;text-align:center");
+    box.textContent = problems.join("  ");
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+});
+</script>
+
+</body>
+</html>

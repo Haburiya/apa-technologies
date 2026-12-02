@@ -1,0 +1,272 @@
+/* ================= APA Technologies — shop ================= */
+
+:root {
+  --navy: rgb(7, 7, 52);
+  --ink: #23232b;
+  --muted: #4d4f60;
+  --card-top: #e3e5f1;
+  --card-bottom: #c9cde0;
+  --page-top: #f6f6f8;
+  --page-bottom: #e4e4ea;
+  --serif: Georgia, "Times New Roman", serif;
+
+  /* slot colours: change these to any colour you like */
+  --blue: #3b5bdb;
+  --orange: #f08c00;
+  --green: #2f9e44;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--page-top), var(--page-bottom));
+  background-attachment: fixed;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { width: min(1180px, 92%); margin: 0 auto; }
+
+/* ---------- Header ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(246, 246, 248, .95);
+  border-bottom: 4px solid var(--navy);
+}
+.bar { display: flex; align-items: center; gap: 2rem; height: 70px; }
+.brand { font-size: 1.35rem; font-weight: 700; }
+.links { display: flex; gap: 1.5rem; margin-right: auto; }
+.links a { color: var(--muted); }
+.links a:hover { color: var(--ink); }
+.links a.current { color: var(--ink); font-weight: 700; }
+
+.cart-pill {
+  display: flex; align-items: center; gap: .6rem;
+  background: var(--navy); color: #fff;
+  border-radius: 16px; padding: .55rem 1rem;
+}
+.cart-pill span {
+  background: #fff; color: var(--navy);
+  min-width: 1.6rem; height: 1.6rem; padding: 0 .3rem;
+  border-radius: 999px; display: grid; place-items: center;
+  font-size: .85rem; font-weight: 700;
+}
+
+/* ---------- Headings ---------- */
+.page-title {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  margin: 3rem 0 1.75rem;
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, .15);
+}
+.section-title { font-size: 1.9rem; margin: 3.5rem 0 1rem; }
+.group-title { font-size: 1.4rem; margin: 2.5rem 0 1rem; scroll-margin-top: 90px; }
+
+/* ---------- Cards ---------- */
+.card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  border-radius: 16px;
+  border-bottom: 4px solid var(--navy);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0, 0, 0, .22); }
+
+/* =====================================================
+   IMAGE SLOT: the coloured box where your picture goes.
+   Use object-fit: contain to show the whole picture
+   without cropping.
+   ===================================================== */
+.img-slot {
+  position: relative;
+  width: 100%; height: 200px;
+  display: grid; place-items: center;
+  color: #fff; font-size: .95rem; text-align: center;
+  overflow: hidden;
+}
+.img-slot.blue   { background: var(--blue); }
+.img-slot.orange { background: var(--orange); }
+.img-slot.green  { background: var(--green); }
+
+.img-slot img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.cat-card .img-slot { height: 240px; }
+
+.card .cat {
+  margin: 1rem 1.4rem 0;
+  font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted);
+}
+.card h3 { margin: 1rem 1.4rem .3rem; font-size: 1.2rem; }
+.card .cat + h3 { margin-top: .2rem; }
+.card .desc { margin: 0 1.4rem 1rem; font-size: .95rem; color: var(--muted); flex: 1; }
+
+.card .row {
+  width: 100%;
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+  padding: 0 1.4rem 1.4rem;
+}
+.price { font-size: 1.15rem; font-weight: 700; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--navy); color: #fff;
+  border-radius: 16px; padding: .55rem 1.1rem;
+  transition: opacity .2s, transform .1s;
+}
+.btn:hover { opacity: .88; }
+.btn:active { transform: scale(.97); }
+
+.cat-card { padding-bottom: 1.5rem; }
+.cat-card h3 { font-size: 1.35rem; }
+.cat-card .btn { margin: .6rem 1.4rem 0; }
+
+/* ---------- Grids ---------- */
+.cat-grid,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+/* ---------- Search and sort ---------- */
+.tools { display: flex; gap: .75rem; margin-bottom: 1rem; }
+.tools input, .tools select {
+  font: inherit; color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--navy); border-radius: 16px;
+  padding: .8rem 1.2rem;
+}
+.tools input { flex: 1; min-width: 0; }
+
+/* ---------- Footer ---------- */
+.foot {
+  margin-top: 4rem;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--muted); font-size: .95rem;
+  border-top: 4px solid var(--navy);
+}
+.foot p { margin: 0; }
+/* ============ Cart, toast and search additions ============ */
+
+[hidden] { display: none !important; }
+
+button.btn { border: none; font: inherit; cursor: pointer; }
+button.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-block { display: block; width: 100%; text-align: center; }
+.btn.added { background: #2f9e44; }
+.cart-pill { cursor: pointer; }
+body.no-scroll { overflow: hidden; }
+
+.no-results { text-align: center; color: var(--muted); padding: 2rem 0; }
+
+/* overlay */
+.overlay {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(7, 7, 52, .45);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+/* drawer */
+.drawer {
+  position: fixed; top: 0; right: 0; z-index: 100;
+  width: min(400px, 100%); height: 100%;
+  display: flex; flex-direction: column;
+  background: #f6f6f8;
+  border-left: 4px solid var(--navy);
+  box-shadow: -8px 0 30px rgba(0, 0, 0, .2);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .3s ease, visibility .3s;
+}
+body.cart-open .overlay { opacity: 1; pointer-events: auto; }
+body.cart-open .drawer { transform: none; visibility: visible; }
+
+.drawer-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid rgba(7, 7, 52, .2);
+}
+.drawer-head h2 { font-size: 1.4rem; }
+.drawer-close {
+  background: none; border: none; cursor: pointer;
+  font-size: 2rem; line-height: 1; color: var(--ink);
+}
+
+.drawer-items { flex: 1; overflow-y: auto; list-style: none; padding: .5rem 1.4rem; }
+.drawer-empty { text-align: center; color: var(--muted); margin-top: 3rem; }
+
+.drawer-item {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid rgba(7, 7, 52, .15);
+}
+.drawer-item img,
+.thumb-empty {
+  width: 56px; height: 56px; flex-shrink: 0;
+  border-radius: 10px; object-fit: cover;
+  background: var(--card-bottom);
+}
+.di-info { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: .92rem; }
+.di-info span { color: var(--muted); }
+
+.qty { display: flex; align-items: center; gap: .45rem; }
+.qty button {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--navy); background: #fff; color: var(--navy);
+  font-size: 1rem; cursor: pointer;
+}
+.remove { background: none; border: none; font-size: 1.4rem; color: var(--muted); cursor: pointer; }
+.remove:hover { color: #c0392b; }
+
+.drawer-foot { padding: 1.1rem 1.4rem 1.4rem; border-top: 1px solid rgba(7, 7, 52, .2); }
+.drawer-total { display: flex; justify-content: space-between; font-size: 1.15rem; margin-bottom: 1rem; }
+.link-btn {
+  display: block; margin: .8rem auto 0;
+  background: none; border: none; cursor: pointer;
+  font: inherit; font-size: .9rem; color: var(--muted); text-decoration: underline;
+}
+.link-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* toast */
+.toast {
+  position: fixed; bottom: 1.5rem; left: 50%; z-index: 120;
+  transform: translate(-50%, 160%);
+  background: var(--navy); color: #fff;
+  padding: .7rem 1.3rem; border-radius: 16px;
+  transition: transform .3s ease;
+}
+.toast.show { transform: translate(-50%, 0); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .bar { gap: 1rem; }
+  .brand { font-size: 1.1rem; }
+  .links { gap: 1rem; font-size: .95rem; }
+  .tools { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none ; }
+}
+
+
+
